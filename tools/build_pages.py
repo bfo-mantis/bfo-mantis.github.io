@@ -1719,7 +1719,7 @@ def build_press(releases, site, v, has_about, about, tagline, press_contact):
     <div class="section-head"><h2 id="pk-releases">Releases &amp; cover art</h2>
       <a class="btn-alt pk-zip" href="{root}{zip_path}" download>Download all covers (ZIP, {zip_size / 1e6:.1f} MB)</a></div>
     <div class="pk-table-wrap"><table class="pk-table">
-      <thead><tr><th scope="col"><span class="sr-only">Cover</span></th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Released</th><th scope="col">Genre</th><th scope="col">Cover art</th><th scope="col">Press page</th></tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Cover</span></th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Release date</th><th scope="col">Genre</th><th scope="col">Cover art</th><th scope="col">Press page</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
     <p class="art-copy">Artwork &copy; {COPY_YEAR} {LABEL_NAME}. All rights reserved.</p>
@@ -1909,7 +1909,7 @@ footer{{margin-top:10pt;font-size:7.5pt;color:#55556a}}
 <h2>Listen</h2><p>{links}</p><h2>Web</h2><p><a href="{site}">{site.replace("https://", "")}</a> · <a href="{site}press/">Press kit</a></p></section></div>
 <h2>Releases</h2><div class="grid">{grid}</div>
 <footer>Music, lyrics and artwork &copy; {COPY_YEAR} {LABEL_NAME}. All rights reserved.</footer>
-<section class="p2"><h2>Release list</h2><table><thead><tr><th>Title</th><th>Type (tracks)</th><th>Released</th><th>Genre</th><th>Listen</th></tr></thead><tbody>{rows}</tbody></table>
+<section class="p2"><h2>Release list</h2><table><thead><tr><th>Title</th><th>Type (tracks)</th><th>Release date</th><th>Genre</th><th>Listen</th></tr></thead><tbody>{rows}</tbody></table>
 <footer>{ARTIST} · {site} · &copy; {COPY_YEAR} {LABEL_NAME}</footer></section>
 </body></html>'''
     src = cache / "one-sheet.html"; src.write_text(html_)
