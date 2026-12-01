@@ -791,5 +791,15 @@
    "service": "TIDAL",
    "url": "https://tidal.com/album/571653729"
   }
+ ],
+ "raise-the-loaf": [
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/raise-the-loaf-single/6840802435?app=music"
+  },
+  {
+   "service": "YouTube Music",
+   "url": "https://music.youtube.com/watch?v=L1fBPzNhBWI"
+  }
  ]
 }

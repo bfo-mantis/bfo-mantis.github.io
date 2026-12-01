@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-11-30T19:55:53",
+ "generated": "2026-12-01T07:31:01",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -43,8 +43,8 @@
     "bfo.mantis"
    ],
    "type": "album",
-   "release_date": "2026-11-26",
-   "release_date_display": "November 26, 2026",
+   "release_date": "2026-12-19",
+   "release_date_display": "December 19, 2026",
    "genre": "Rock",
    "label": "bfo.mantis Records",
    "upc": "7316484090998",
@@ -233,9 +233,18 @@
    "genre": "Rock",
    "label": "bfo.mantis Records",
    "upc": "7316484089923",
-   "listen_url": "https://distrokid.com/hyperfollow/bfomantis/raise-the-loaf",
-   "listen_source": "hyperfollow_fallback",
-   "store_links": [],
+   "listen_url": null,
+   "listen_source": null,
+   "store_links": [
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/raise-the-loaf-single/6840802435?app=music"
+    },
+    {
+     "name": "YouTube Music",
+     "url": "https://music.youtube.com/watch?v=L1fBPzNhBWI"
+    }
+   ],
    "cover": {
     "jpg": "assets/covers/raise-the-loaf-800.jpg",
     "webp": "assets/covers/raise-the-loaf-800.webp",
