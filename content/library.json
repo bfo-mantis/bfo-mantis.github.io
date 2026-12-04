@@ -40,6 +40,23 @@
       ],
       "approved": "Zach via Grok Bot, Nov 25, 2026: thesis public, full text, free to read; dissertation stays members-only (Patreon post 176412127)",
       "short_title": "Raise the Loaf thesis"
+    },
+    {
+      "slug": "dangerous-thesis",
+      "title": "Thesis: Peaceful, Never Harmless: Free Will as Social Stance and Theological Gift in \"Dangerous\"",
+      "description": "",
+      "file": "library/dangerous-thesis.md",
+      "release": "dangerous",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-177288468"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-177288468"
+      ],
+      "approved": "Zach via Grok Bot, Dec 4, 2026: thesis public, full text, free to read; dissertation stays members-only (Patreon post 177288468)",
+      "short_title": "Dangerous thesis"
     }
   ]
 }
