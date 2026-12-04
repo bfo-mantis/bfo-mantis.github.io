@@ -237,6 +237,13 @@
      "reason": "incitement/call for violence against people or officials",
      "count": 1,
      "match_sha256_16": "de23e525b3e660ee"
+    },
+    {
+     "action": "redact_span",
+     "type": "redaction",
+     "reason": "sexual-violence term, same convention as Violent Light",
+     "count": 1,
+     "match_sha256_16": "78a00d189cb84bce"
     }
    ]
   },
