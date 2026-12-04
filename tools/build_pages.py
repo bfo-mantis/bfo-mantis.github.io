@@ -892,6 +892,8 @@ def build_release(releases, i, site, today, v, has_about):
                   f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
                   # "Listen" once the release date has passed; "Pre-save / listen" only while it's upcoming (app.js flips these on the day)
                   f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a>')
+    else:
+        listen = soon_label(r, up, hid_up)
     tracks = []
     pv_btn = lambda t: pv_button(root, r, t)
     def tyt(t):
@@ -2418,7 +2420,7 @@ def build_song(sp, songs, site, today, v, has_about):
                   f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
                   f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a>')
     else:
-        listen = ""
+        listen = soon_label(r, up, hid_up)
     ytl = "".join(f'<a class="btn-alt" href="{e(u)}" target="_blank" rel="noopener" data-gc="event/store/{k}/{r["slug"]}">{lab}{NT}</a>'
                   for k, u, lab in (("youtube-music", t.get("youtube_music_url"), "This song on YouTube Music"), ("youtube", t.get("youtube_url"), "This song on YouTube")) if u)
     vis = ""
@@ -2541,6 +2543,13 @@ def build_songs(releases, songs, site, today, v, has_about):
     d.mkdir(exist_ok=True); (d / "index.html").write_text(page)
     return [url] + urls
 
+def soon_label(r, up, hid_up, wrap="div"):
+    """No store links and no listen link yet: a non-link "Coming <date>" label while the release is upcoming.
+    It carries js-upcoming, so app.js hides it on release day; nothing replaces it (no button, no broken link)."""
+    if not up: return ""
+    lbl = "Coming " + short_date(r["release_date"]).rsplit(",", 1)[0]
+    return f'<{wrap} class="buy js-upcoming"{hid_up}><span class="soon-tag">{e(lbl)}</span></{wrap}>'
+
 def presave_event(r, up):
     """GoatCounter event for the HyperFollow button: event/presave/... while upcoming, event/store/hyperfollow/... once out."""
     return f'event/presave/hyperfollow/{r["slug"]}' if up else f'event/store/hyperfollow/{r["slug"]}'
@@ -2582,7 +2591,7 @@ def build_release_press(r, site, today, v, has_about, press_contact, notes):
         listen = (f'<p><a class="btn" href="{e(r["listen_url"])}" target="_blank" rel="noopener" data-gc="{presave_event(r, up)}">'
                   f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a></p>')
     else:
-        listen = ""
+        listen = soon_label(r, up, hid_up, "p")
     cover = (f'<a class="btn-alt" href="{root}{r["cover"]["jpg"]}" download="{r["slug"]}-cover-800.jpg" data-gc="event/press/cover/{r["slug"]}">'
              f'Download cover art (JPG, 800 × 800)</a>') if r.get("cover") else ""
     facts = (f'<div><dt><span class="js-released"{hid_rel}>Released</span><span class="js-upcoming"{hid_up}>Release date</span></dt><dd><time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></dd></div>'

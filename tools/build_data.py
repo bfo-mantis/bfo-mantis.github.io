@@ -30,6 +30,9 @@ def slugify(s, used):
     used.add(slug)
     return slug
 
+# Releases that are NOT distributed through DistroKid: never link a HyperFollow / DistroKid page for them.
+NO_HYPERFOLLOW = {"1776 INVICTUS, Vol. 1"}
+
 def is_public(url):
     if not url or not url.startswith("http"):
         return False
@@ -378,6 +381,9 @@ def main():
         o = overrides.get(r["title"], {})
         for k in ("hyperfollow_url", "store_links"):
             if o.get(k): r[k] = o[k]
+        if r["title"] in NO_HYPERFOLLOW:
+            # not distributed through DistroKid (Zach, Dec 4 2026): never link a HyperFollow/DistroKid page for it, whatever the inputs say
+            r["hyperfollow_url"] = None; r["distrokid_release_page"] = None
         slug = slugify(r["title"], used)
         d = datetime.strptime(r["release_date"], "%B %d, %Y").date()
         url, src = pick_listen(r)

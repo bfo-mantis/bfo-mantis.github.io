@@ -794,6 +794,10 @@
  ],
  "raise-the-loaf": [
   {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/4QrtKfi5DjZLX9GEA8KL3P"
+  },
+  {
    "service": "Apple Music",
    "url": "https://music.apple.com/us/album/raise-the-loaf-single/6840802435?app=music"
   },
