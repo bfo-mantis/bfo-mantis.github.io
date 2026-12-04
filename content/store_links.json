@@ -805,5 +805,31 @@
    "service": "YouTube Music",
    "url": "https://music.youtube.com/watch?v=L1fBPzNhBWI"
   }
+ ],
+ "heat-in-the-bone": [
+  {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/1b9fdsFkNaQSNoXSlrkz5B"
+  },
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/heat-in-the-bone-single/6832434210?app=music"
+  },
+  {
+   "service": "iTunes",
+   "url": "https://music.apple.com/us/album/heat-in-the-bone-single/6832434210?app=itunes"
+  },
+  {
+   "service": "YouTube Music",
+   "url": "https://music.youtube.com/playlist?list=OLAK5uy_lvmy2biuN5eDlVoB9smS3zSFWJSOxP9Bk"
+  },
+  {
+   "service": "iHeartRadio",
+   "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/heat-in-the-bone-446353280"
+  },
+  {
+   "service": "TIDAL",
+   "url": "https://tidal.com/album/577227505"
+  }
  ]
 }
