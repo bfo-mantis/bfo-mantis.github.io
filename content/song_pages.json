@@ -448,6 +448,16 @@
    "text": "official",
    "source_sha256": "6df9497c71ef6abe4d9ea0ae9db7665447213d64089f304820136380b72db8ed",
    "approval_note": "Zach's official lyrics (t397u) per /workspace/releases/2026-11-26-raise-the-loaf/STATUS.md; section labels and stage directions stripped for display."
+  },
+  {
+   "slug": "the-rebel-prayer",
+   "isrc": "QT6HR2651301",
+   "title": "The Rebel Prayer",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-12-04",
+   "text": "official",
+   "source_sha256": "372e017ff75563eb565e4c1ce7db29a09955f91e87cbbc4eb1e9925973121b44",
+   "approval_note": "Zach t470u 6a: official with every written echo kept; manual-review flag cleared. Display keeps quoted parenthetical echo lines."
   }
  ]
 }
