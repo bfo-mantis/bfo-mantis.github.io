@@ -195,7 +195,12 @@ _LABEL_WORDS = re.compile(r"\b(verse|chorus|pre-?chorus|refrain|bridge|hook|intr
 def _is_label(line):
     s = line.strip()
     if re.fullmatch(r"(\[[^\]]*\]\s*)+(\([^)]*\)\s*)?", s): return True   # "[Bridge]" or "[Bridge] (soft, then swelling)"
-    if re.fullmatch(r"\(.*\)", s): return bool(_LABEL_WORDS.search(s))
+    if re.fullmatch(r"\(.*\)", s):
+        # Quoted text inside a parenthetical line is sung or echo content, not a section label
+        # (e.g. The Rebel Prayer's official L73: '(Final whisper-echo: “Sovereign… stand.”)').
+        if re.search(r'[“”"]', s):
+            return False
+        return bool(_LABEL_WORDS.search(s))
     return False
 
 _MARK = re.compile(r"\u27e6redacted(-line)?:(\d+)\u27e7")
