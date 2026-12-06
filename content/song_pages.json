@@ -458,6 +458,16 @@
    "text": "official",
    "source_sha256": "372e017ff75563eb565e4c1ce7db29a09955f91e87cbbc4eb1e9925973121b44",
    "approval_note": "Zach t470u 6a: official with every written echo kept; manual-review flag cleared. Display keeps quoted parenthetical echo lines."
+  },
+  {
+   "slug": "one-man-heart-of-thunder",
+   "isrc": "QT6HN2654625",
+   "title": "One Man (Heart of Thunder)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "955ded922b941794d0c7ed9bce8a0370ee46ffb9b84291bb0445db3619617d00",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per corpus catalog authorized/songs/one-man-heart-of-thunder; track 14 of One Man INVICTUS, ISRC QT6HN2654625."
   }
  ]
 }
