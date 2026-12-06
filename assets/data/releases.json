@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-06T11:21:05",
+ "generated": "2026-12-06T12:18:33",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -218,6 +218,50 @@
    "lyrics_file": "assets/data/lyrics/1776-invictus-vol-1.json",
    "download_url": null,
    "blurb": "1776 INVICTUS, Vol. 1 is fifteen songs for the founding fight. It opens on a midnight alarm in April 1775, as farmers leave their plows in the furrow for the green, then marches through the Intolerable Acts, Boston's Liberty Tree and Jefferson's warning that liberty's tree must be refreshed. It reads the Bill of Rights amendment by amendment, calls out the harmless hands that comply, and ends on a prayer for steel.",
+   "category": "vocal",
+   "mixed": false
+  },
+  {
+   "slug": "collision",
+   "title": "Collision",
+   "artist": [
+    "bfo.mantis"
+   ],
+   "type": "single",
+   "release_date": "2026-12-11",
+   "release_date_display": "December 11, 2026",
+   "genre": "Rock",
+   "label": "bfo.mantis Records",
+   "upc": null,
+   "listen_url": null,
+   "listen_source": null,
+   "store_links": [],
+   "cover": {
+    "jpg": "assets/covers/collision-800.jpg",
+    "webp": "assets/covers/collision-800.webp",
+    "jpg_small": "assets/covers/collision-400.jpg",
+    "webp_small": "assets/covers/collision-400.webp",
+    "width": 800,
+    "height": 800,
+    "original_size": [
+     3000,
+     3000
+    ]
+   },
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Collision",
+     "isrc": "PENDING-COLLISION-01",
+     "lyrics": "pending",
+     "blurb": null,
+     "blurb_in_depth": null,
+     "preview": null
+    }
+   ],
+   "lyrics_file": null,
+   "download_url": null,
+   "blurb": null,
    "category": "vocal",
    "mixed": false
   },
