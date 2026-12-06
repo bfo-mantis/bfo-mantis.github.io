@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-05T10:13:35",
+ "generated": "2026-12-05T17:29:28",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -2538,6 +2538,7 @@
      "lyrics": "lyrics",
      "youtube_music_url": "https://music.youtube.com/watch?v=gf8PT4ooSXw",
      "youtube_url": "https://www.youtube.com/watch?v=gf8PT4ooSXw",
+     "lyrics_source": "artist",
      "blurb": "An anthem for the unnamed individual who answers oppression with a roar, unbought and unbowed. Its chorus invites listeners to find that same person in themselves.",
      "blurb_in_depth": null,
      "preview": "assets/audio/previews/one-man-invictus/14.mp3"
