@@ -57,6 +57,24 @@
       ],
       "approved": "Zach via Grok Bot, Dec 4, 2026: thesis public, full text, free to read; dissertation stays members-only (Patreon post 177288468)",
       "short_title": "Dangerous thesis"
+    },
+    {
+      "slug": "collision-thesis",
+      "title": "Thesis: Inside You They Abide — Collapse as Ignition in 'Collision'",
+      "description": "A thesis on how Collision by bfo.mantis turns collapse into ignition, claiming that the power to move mountains lives inside the listener.",
+      "file": "library/collision-thesis.md",
+      "release": "collision",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-177459199"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-177459199"
+      ],
+      "approved": "Zach via Grok Bot, Dec 6, 2026 (t539u): thesis public, full text, free to read; dissertation stays members-only (Patreon post 177459199)",
+      "short_title": "Collision thesis"
     }
   ]
 }
+
