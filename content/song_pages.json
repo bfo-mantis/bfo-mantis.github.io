@@ -488,6 +488,16 @@
    "text": "official",
    "source_sha256": "b6b974999cecd414dac5b698fe16379115e8f09ec39cadb756022d7d0c3d3036",
    "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; catalog record status \"official approved by user\"."
+  },
+  {
+   "slug": "tree-of-liberty-reignited",
+   "isrc": "QT6G62652787",
+   "title": "Tree of Liberty (Reignited)",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "5b6939dece5bcc6f623d9e43b05c5fde35eb82890e13a441428f55298787d978",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; catalog record status \"official approved by user\"."
   }
  ]
 }
