@@ -903,7 +903,7 @@ def build_release(releases, i, site, today, v, has_about):
     for t in r["tracks"]:
         bar = '<span class="pv-bar" aria-hidden="true"><span></span></span>' if t.get("preview") else ""
         if t["lyrics"] == "lyrics" and r.get("lyrics_file"):
-            tracks.append(f'<li class="has-lyrics" id="t{t["n"]}">{pv_btn(t)}<span class="n">{t["n"]}</span>{bar}<details data-isrc="{e(t["isrc"])}">'
+            tracks.append(f'<li class="has-lyrics" id="t{t["n"]}">{pv_btn(t)}<span class="n">{t["n"]}</span>{bar}<details{(" data-isrc=\"" + e(t["isrc"]) + "\"") if pub_isrc(t.get("isrc")) else ""}>'
                           f'<summary><span class="tt">{e(t["title"])}</span><span class="ltag" aria-hidden="true">Lyrics</span>'
                           f'<span class="sr-only"> — show lyrics</span></summary>'
                           + track_about_block(t)
@@ -2478,7 +2478,7 @@ def build_song(sp, songs, site, today, v, has_about):
       <div class="listen">{listen}{ytl}</div>
       <section class="song-sec song-lyr" aria-labelledby="lyr-title">
         <h2 id="lyr-title">Lyrics</h2>
-        <div class="lyrics song-lyrics" data-isrc="{e(t["isrc"])}" aria-live="polite">{lyr_ssr or "Loading lyrics…"}</div>
+        <div class="lyrics song-lyrics"{(" data-isrc=\"" + e(t["isrc"]) + "\"") if pub_isrc(t.get("isrc")) else ""} aria-live="polite">{lyr_ssr or "Loading lyrics…"}</div>
         {"" if lyr_ssr else '<noscript><p class="muted">Turn on JavaScript to see the lyrics.</p></noscript>'}
         <p class="lcopy">Lyrics &copy; {r["release_date"][:4]} {LABEL_NAME}. All rights reserved.</p>
       </section>{vis}
