@@ -508,6 +508,16 @@
    "text": "official",
    "source_sha256": "519672d91d8da39c9242c1488d6136e3fa532d3ffa54dabd37dfabe0e7eb804d",
    "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t284u; catalog record status \"official approved by user\"."
+  },
+  {
+   "slug": "collision",
+   "isrc": "PENDING-COLLISION-01",
+   "title": "Collision",
+   "release": "collision",
+   "approved_on": "2026-12-06",
+   "text": "official",
+   "source_sha256": "55ced178627c2e9c086b2e60e40fe26634c5cc8991559f4046a2341171841190",
+   "approval_note": "Official approved (Zach, 2026-12-06) per POL-7; take confirmed by Zach in t523u (Grok Bot chat pos 2209)."
   }
  ]
 }
