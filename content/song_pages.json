@@ -498,6 +498,16 @@
    "text": "official",
    "source_sha256": "5b6939dece5bcc6f623d9e43b05c5fde35eb82890e13a441428f55298787d978",
    "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; catalog record status \"official approved by user\"."
+  },
+  {
+   "slug": "flock-of-the-tyrants",
+   "isrc": "QT6F92659506",
+   "title": "Flock of the Tyrants",
+   "release": "flock-of-the-tyrants",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "519672d91d8da39c9242c1488d6136e3fa532d3ffa54dabd37dfabe0e7eb804d",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t284u; catalog record status \"official approved by user\"."
   }
  ]
 }
