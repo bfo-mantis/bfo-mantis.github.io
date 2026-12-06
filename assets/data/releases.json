@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-06T12:33:01",
+ "generated": "2026-12-06T12:36:30",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -255,14 +255,14 @@
      "isrc": "PENDING-COLLISION-01",
      "lyrics": "lyrics",
      "lyrics_source": "artist",
-     "blurb": null,
+     "blurb": "Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies.",
      "blurb_in_depth": null,
      "preview": null
     }
    ],
    "lyrics_file": "assets/data/lyrics/collision.json",
    "download_url": null,
-   "blurb": null,
+   "blurb": "Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies.",
    "category": "vocal",
    "mixed": false
   },

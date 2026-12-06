@@ -331,6 +331,15 @@
    "basis": "lyrics",
    "blurb": "Raise the Loaf sits at a Thanksgiving table that still holds the fight. Steam lifts off the bird, the loaf splits clean, and calloused hands pass the bread and the heat. An empty chair is named in the prayer. Under God, one blood and one roof, scarred palms stay locked against the night. Thanks is given in the wreck, still strongest when the family stands.",
    "blurb_source": "Zach approved via Grok Bot, Nov 25, 2026 (text exactly as supplied)"
+  },
+  "collision": {
+   "title": "Collision",
+   "type": "single",
+   "genre": "Metal",
+   "release_date": "2026-12-11",
+   "basis": "lyrics",
+   "blurb": "Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies.",
+   "blurb_source": "Website Bot from official lyrics, per Zach t529u (Grok Bot chat pos 2239)"
   }
  },
  "tracks": {
@@ -2094,6 +2103,13 @@
    "title": "Forge of Fury",
    "basis": "lyrics",
    "blurb": "Forge of Fury is a warrior's prayer for a darkening hour. Calling on a sovereign Lord, the singer offers to lay his life on the altar stone and asks for steel, yet still prays for the corrupted, blind and damned. He remembers that the tyrants were once children laughing in God's light. In the bridge he asks for an answer larger than a single death: millions waking, quiet fathers and mothers rising. It closes in hope that all shall be well."
+  },
+  "PENDING-COLLISION-01": {
+   "release_slug": "collision",
+   "n": 1,
+   "title": "Collision",
+   "basis": "lyrics",
+   "blurb": "Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies."
   }
  }
 }
