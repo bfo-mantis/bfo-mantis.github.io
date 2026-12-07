@@ -518,6 +518,66 @@
    "text": "official",
    "source_sha256": "55ced178627c2e9c086b2e60e40fe26634c5cc8991559f4046a2341171841190",
    "approval_note": "Official approved (Zach, 2026-12-06) per POL-7; take confirmed by Zach in t523u (Grok Bot chat pos 2209)."
+  },
+  {
+   "slug": "to-the-bitter-end",
+   "isrc": "QT6HR2651304",
+   "title": "To the Bitter End",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "11d5938f7e3fb5e482e922db4f575e86d8887150e7e08ac032dc23607dba69eb",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/to-the-bitter-end; track of Sovereign Heart of Fire, ISRC QT6HR2651304."
+  },
+  {
+   "slug": "forge-of-fathers",
+   "isrc": "QT6HR2651305",
+   "title": "Forge of Fathers",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "d7565aaaf49268445ea0c91f01d9def8345e1853add1fd69d915a126cb931d2e",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/forge-of-fathers; track of Sovereign Heart of Fire, ISRC QT6HR2651305."
+  },
+  {
+   "slug": "endowed-by-the-creator",
+   "isrc": "QT6HR2651310",
+   "title": "Endowed by the Creator",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "aedbfbff05fc255bdf9b32d33eb147abde5920922677d7dbea7a3c850eae75c7",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/endowed-by-the-creator; track of Sovereign Heart of Fire, ISRC QT6HR2651310."
+  },
+  {
+   "slug": "havilah",
+   "isrc": "QT6HR2651313",
+   "title": "Havilah",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "296f4bf5974e1145e3b32844d9e30d8a412ed8be28dccf1abc190e3fd3bdb3b1",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/havilah; track of Sovereign Heart of Fire, ISRC QT6HR2651313."
+  },
+  {
+   "slug": "sovereign-thunder",
+   "isrc": "QT6HR2651303",
+   "title": "Sovereign Thunder",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "c2737acf9463506163d890a11f336757b0c63bbd1fea6907ac36b4eb41ac63d4",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/sovereign-thunder; track of Sovereign Heart of Fire, ISRC QT6HR2651303."
+  },
+  {
+   "slug": "sovereign-heart-of-fire",
+   "isrc": "QT6HR2651314",
+   "title": "Sovereign Heart of Fire",
+   "release": "sovereign-heart-of-fire",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "4a3e90e6414b660f310c16543661821aca63c777cab47d01e223d7ed64b87c3e",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/sovereign-heart-of-fire; track of Sovereign Heart of Fire, ISRC QT6HR2651314."
   }
  ]
 }
