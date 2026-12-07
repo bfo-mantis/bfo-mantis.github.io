@@ -230,6 +230,17 @@
   "file": "assets/audio/previews/carry-the-star/01.mp3",
   "src_size": 81308284
  },
+ "PENDING-COLLISION-01": {
+  "slug": "collision",
+  "track": 1,
+  "title": "Collision",
+  "start": 151.5,
+  "length": 30.0,
+  "track_length": 287.34,
+  "method": "max-energy window",
+  "file": "assets/audio/previews/collision/01.mp3",
+  "src_size": 55168666
+ },
  "QTA7T2600629": {
   "slug": "crown-of-ash",
   "track": 1,
