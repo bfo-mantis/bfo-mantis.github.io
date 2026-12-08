@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-06T20:30:50",
+ "generated": "2026-12-07T17:45:53",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -2958,6 +2958,7 @@
      "lyrics": "lyrics",
      "youtube_music_url": "https://music.youtube.com/watch?v=t6-uHrayW_Q",
      "youtube_url": "https://www.youtube.com/watch?v=t6-uHrayW_Q",
+     "lyrics_source": "artist",
      "blurb": "An apocalyptic rewrite of the previous track that turns the tree of liberty into an image of total upheaval. It is the darkest and most extreme song on the album.",
      "blurb_in_depth": null,
      "preview": "assets/audio/previews/rebel-anthem/04.mp3"
@@ -3065,6 +3066,7 @@
      "lyrics": "lyrics",
      "youtube_music_url": "https://music.youtube.com/watch?v=elvFOWiolA0",
      "youtube_url": "https://www.youtube.com/watch?v=elvFOWiolA0",
+     "lyrics_source": "artist",
      "blurb": "A wolf stalking through fog stands for power that grows under cover of tolerance and civility. The song argues that delayed rights are denied rights and that complicity feeds tyranny.",
      "blurb_in_depth": null,
      "preview": "assets/audio/previews/rebel-anthem/13.mp3"

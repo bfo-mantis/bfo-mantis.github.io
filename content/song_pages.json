@@ -578,6 +578,106 @@
    "text": "official",
    "source_sha256": "4a3e90e6414b660f310c16543661821aca63c777cab47d01e223d7ed64b87c3e",
    "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/sovereign-heart-of-fire; track of Sovereign Heart of Fire, ISRC QT6HR2651314."
+  },
+  {
+   "slug": "rebel-anthem",
+   "isrc": "QT6G62652781",
+   "title": "Rebel Anthem",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "d4488879fcc13c69c7a306085f4cdfc911f10e46bc49a3596cd519aca5918fd2",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.rebel-anthem status \"official approved by user\"; track 1 of Rebel Anthem, ISRC QT6G62652781."
+  },
+  {
+   "slug": "rebel-anthem-reckoning",
+   "isrc": "QT6G62652782",
+   "title": "Rebel Anthem (Reckoning)",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "98ef1985aef4462ad280776a42ff63431cf2ec6cadaf175b14641bb56c32c8df",
+   "approval_note": "Official approved (2026-11-22) per POL-7 auto-approval on verification; user decision t288u + t322u; corpus catalog registry songs.rebel-anthem-reckoning; track 2 of Rebel Anthem, ISRC QT6G62652782."
+  },
+  {
+   "slug": "the-tree-is-thirsty",
+   "isrc": "QT6G62652783",
+   "title": "The Tree is Thirsty",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "38709c4ec86239e55ea4dfb81e9dbb89e3e5482da49c3edd1e5f11b6e6af9f17",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.the-tree-is-thirsty status \"official approved by user\"; track 3 of Rebel Anthem, ISRC QT6G62652783. Site override keeps the existing lyrics_edits.json redaction (one line shown as a redaction marker)."
+  },
+  {
+   "slug": "the-tree-is-thirsty-sovereign-armageddon",
+   "isrc": "QT6G62652784",
+   "title": "The Tree is Thirsty (Sovereign Armageddon)",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-22",
+   "text": "redacted (T&C pair)",
+   "source_sha256": "f487de8fda4d668e3100925893947a50f25274581013cabfa13ee692eaa5805f",
+   "approval_note": "Official approved (2026-11-22) per POL-7; user decision t288u + t322u; FULL + REDACTED pair. Public text = corpus lyrics_REDACTED_tc.txt (T&C version for public display), as with Blood for the Beast; track 4 of Rebel Anthem, ISRC QT6G62652784."
+  },
+  {
+   "slug": "sovereign-tongue",
+   "isrc": "QT6G62652785",
+   "title": "Sovereign Tongue",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "f011b6009d21504189205df7c5b68337bb0546c902426580bd6b5c6fb877932a",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.sovereign-tongue status \"official approved by user\"; track 5 of Rebel Anthem, ISRC QT6G62652785."
+  },
+  {
+   "slug": "they-fear-us",
+   "isrc": "QT6G62652786",
+   "title": "They Fear Us",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "b6a5c262da7c4031a6f426f18031974eec77c2c8772c43990ae9ea9c6bf75909",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.they-fear-us status \"official approved by user\"; track 6 of Rebel Anthem, ISRC QT6G62652786."
+  },
+  {
+   "slug": "the-hydra-bleeds",
+   "isrc": "QT6G62652789",
+   "title": "The Hydra Bleeds",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "a0a53e96e758e8319a5542cc3fc39e8a481cf0423154036ac59e5327404b4997",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.the-hydra-bleeds status \"official approved by user\"; track 9 of Rebel Anthem, ISRC QT6G62652789. Site override keeps the existing lyrics_edits.json redactions (six redaction markers) and lacks the official \"THE HYDRA BLEEDS\" header line."
+  },
+  {
+   "slug": "pure-fury",
+   "isrc": "QT6G62652791",
+   "title": "Pure FURY!",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "9fc7e1c1d2e8db21f94c9b3995d869fb897b5fe58fbf74ee2bacb70ef955f71f",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.pure-fury status \"official approved by user\"; track 11 of Rebel Anthem, ISRC QT6G62652791."
+  },
+  {
+   "slug": "rebel-anthem-blood-tax",
+   "isrc": "QT6G62652792",
+   "title": "Rebel Anthem (Blood Tax)",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "efe18a190e1198f4471f5d9c98daa1bf4b85c4f6301cce230f6364c654417b2c",
+   "approval_note": "Official approved (2026-11-22) per POL-7 auto-approval on verification; user decision t288u + t322u; corpus catalog registry songs.rebel-anthem-blood-tax; track 12 of Rebel Anthem, ISRC QT6G62652792."
+  },
+  {
+   "slug": "at-the-gallows",
+   "isrc": "QT6G62652793",
+   "title": "At the Gallows",
+   "release": "rebel-anthem",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "3f983f68b9636e95ede574bc09962d590e613d4c1ac9566d96662179d932c305",
+   "approval_note": "Official approved (2026-11-22) per POL-7 + t288u+t322u hold lift; corpus catalog registry lyrics.QT6G62652793 status AUTHORIZED_OFFICIAL (authorized/lyrics/QT6G62652793_at-the-gallows.txt); track 13 of Rebel Anthem, ISRC QT6G62652793. Distinct from One Man (At the Gallows), QT6HN2654613."
   }
  ]
 }
