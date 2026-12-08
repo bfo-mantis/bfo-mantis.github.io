@@ -1,5 +1,5 @@
 {
-  "_note": "Dissertations index on the Lounge sample page (lounge/sample/). TITLES AND ONE-SENTENCE DESCRIPTIONS ONLY: the full texts are members-only on Patreon and never go in this repo. Fields: title, description (one sentence, shown verbatim), tier (label, e.g. 'Lounge Member and up'), patreon_url (https://www.patreon.com/... post link, or null), status ('live' or 'coming'). An entry shows 'Read on Patreon (members only)' only when status is 'live' AND patreon_url is set; otherwise 'Coming soon to the Lounge'. releases: list of release-page slugs (release/<slug>/) the piece is the dissertation for; when status is 'live' AND patreon_url is set, each of those pages shows a 'Read the dissertation (members only)' link to the post. Use [] for companion pieces that should only appear in the index. Order = display order. Rebuild with python3 tools/build_pages.py.",
+  "_note": "Dissertations index on the Lounge sample page (lounge/sample/). TITLES AND ONE-SENTENCE DESCRIPTIONS ONLY: the full texts are members-only on Patreon and never go in this repo. Fields: title, description (one sentence, shown verbatim), tier (label, e.g. 'Lounge Member and up'), patreon_url (https://www.patreon.com/... post link, or null), status ('live' or 'coming'). An entry shows 'Read on Patreon (members only)' only when status is 'live' AND patreon_url is set; otherwise 'Coming soon to the Lounge'. releases: list of release-page slugs (release/<slug>/) the piece is the dissertation for; when status is 'live' AND patreon_url is set, each of those pages shows a 'Read the dissertation (members only)' link to the post. Optional songs: list of song-page slugs (song/<slug>/) for a track-level dissertation; those links appear on the song page only and do not replace a release-page link. Use [] for companion pieces that should only appear in the index. Order = display order. Rebuild with python3 tools/build_pages.py.",
   "dissertations": [
     {
       "title": "A Dissertation on the Historical References in the Lyrics of “Freeborn” by bfo.mantis",
@@ -88,7 +88,17 @@
         "collision"
       ],
       "status": "live"
+    },
+    {
+      "title": "A Dissertation on the History and Lyrics of “Tha Last Thunderbolt” by bfo.mantis",
+      "description": "This piece reads the second track of DANGEROUS through the lens of “The Duty Is Older,” tracing refusal as civic duty and liberty as an endowment given with life from Ezekiel and the barons of 1215 through Locke, Jefferson, Henry, Lexington and modern research on conformity, and shows how a lyric written almost entirely in the third person ends by handing the listener an order.",
+      "tier": "Lounge Member and up",
+      "patreon_url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-177585942",
+      "releases": [],
+      "songs": [
+        "tha-last-thunderbolt"
+      ],
+      "status": "live"
     }
   ]
 }
-

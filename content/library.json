@@ -1,5 +1,5 @@
 {
-  "_note": "PUBLIC library (library/): essays and dissertations that are free for anyone to read on the site. Only pieces the user has explicitly approved for public, full-text publication go here; members-only Patreon dissertations NEVER go here (they stay in dissertations.json as titles/descriptions only). Fields: slug (URL library/<slug>/), title, description (meta/index line), file (markdown under content/library/, rendered verbatim), release (release-page slug that gets a 'Read the dissertation' link, or null). Rebuild with python3 tools/build_pages.py. Optional: release_label (link text on the release page, default 'Read the dissertation'; shown after any members-only link), omit (exact source paragraphs that are notes, not essay text, left out of the page), members_link {label, url} (shown at the end of the essay). short_title (optional): a shorter name for the browser tab/search title, '<short_title> — Library — bfo.mantis'; the page heading keeps the full title.",
+  "_note": "PUBLIC library (library/): essays and dissertations that are free for anyone to read on the site. Only pieces the user has explicitly approved for public, full-text publication go here; members-only Patreon dissertations NEVER go here (they stay in dissertations.json as titles/descriptions only). Fields: slug (URL library/<slug>/), title, description (meta/index line), file (markdown under content/library/, rendered verbatim), release (release-page slug that gets a 'Read the dissertation' link, or null). Optional: song (song-page slug; if set, 'Read the thesis' goes on that song page only and does not replace a release-page link; release is still used for cover/OG). Rebuild with python3 tools/build_pages.py. Optional: release_label (link text on the release page, default 'Read the dissertation'; shown after any members-only link), omit (exact source paragraphs that are notes, not essay text, left out of the page), members_link {label, url} (shown at the end of the essay). short_title (optional): a shorter name for the browser tab/search title, '<short_title> — Library — bfo.mantis'; the page heading keeps the full title.",
   "essays": [
     {
       "slug": "america-250",
@@ -74,7 +74,24 @@
       ],
       "approved": "Zach via Grok Bot, Dec 6, 2026 (t539u): thesis public, full text, free to read; dissertation stays members-only (Patreon post 177459199)",
       "short_title": "Collision thesis"
+    },
+    {
+      "slug": "tha-last-thunderbolt-thesis",
+      "title": "Thesis: The Duty Is Older: Refusal as Civic Duty and Divine Endowment in \"Tha Last Thunderbolt\"",
+      "description": "A thesis on how Tha Last Thunderbolt by bfo.mantis treats one person's public refusal as both a civic duty and a liberty given with life, written in the conscience beyond the reach of any statute.",
+      "file": "library/tha-last-thunderbolt-thesis.md",
+      "release": "dangerous",
+      "song": "tha-last-thunderbolt",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-177585942"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-177585942"
+      ],
+      "approved": "Zach's standing Monday-publish order (Grok Bot chat, Dec 4, 2026, t478u): publish unless changes or a hold were requested; none were. Status was pending-review.",
+      "short_title": "Tha Last Thunderbolt thesis"
     }
   ]
 }
-

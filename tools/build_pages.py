@@ -1215,42 +1215,61 @@ def load_dissertations():
 
 DISS_LINK_LABEL = "Read the dissertation (members only)"   # user-approved wording (Oct 24, 2026)
 
-def dissertation_links(release_slugs=None):
-    """content/dissertations.json -> {release slug: (title, patreon_url)} for entries that are status 'live' with a
-    valid patreon_url. Each entry's "releases" lists the release pages it is the dissertation for. Links only, never text."""
+def dissertation_links(release_slugs=None, song_slugs=None):
+    """content/dissertations.json -> ({release slug: (title, patreon_url)}, {song slug: (title, patreon_url)})
+    for entries that are status 'live' with a valid patreon_url. "releases" lists release pages; optional "songs"
+    lists song pages (song/<slug>/). A song-page link is used on that song page only and does not replace a
+    release-page link. Links only, never text."""
     fp = ROOT / "content" / "dissertations.json"
-    out = {}
+    out, songs_out = {}, {}
     for x in (json.loads(fp.read_text()).get("dissertations") or []) if fp.exists() else []:
         u = x.get("patreon_url")
         if x.get("status") != "live" or not (isinstance(u, str) and re.match(r"^https://(www\.)?patreon\.com/", u)): continue
+        title = (x.get("title") or "").strip()
         for s in x.get("releases") or []:
             if release_slugs is not None and s not in release_slugs:
-                print(f"dissertations.json: release {s!r} for {x.get('title')!r} not found; no link added"); continue
+                print(f"dissertations.json: release {s!r} for {title!r} not found; no link added"); continue
             if s in out: print(f"dissertations.json: {s!r} already has a dissertation link; keeping the first"); continue
-            out[s] = ((x.get("title") or "").strip(), u)
-    return out
+            out[s] = (title, u)
+        for s in x.get("songs") or []:
+            if not (isinstance(s, str) and re.match(r"^[a-z0-9-]+$", s)):
+                print(f"dissertations.json: song {s!r} for {title!r} ignored (bad slug)"); continue
+            if song_slugs is not None and s not in song_slugs:
+                print(f"dissertations.json: song {s!r} for {title!r} not found; no link added"); continue
+            if s in songs_out: print(f"dissertations.json: song {s!r} already has a dissertation link; keeping the first"); continue
+            songs_out[s] = (title, u)
+    return out, songs_out
 
-def lib_link_a(slug):
-    pub = LIB_LINKS.get(slug)   # public library essay (free to read on the site)
+def lib_link_a(slug, *, kind="release"):
+    pub = (SONG_LIB_LINKS if kind == "song" else LIB_LINKS).get(slug)
     if not pub: return ""
     return (f'<a class="btn-alt" href="../../library/{e(pub[0])}/" '
-            f'aria-label="{e(f"{pub[2]}: {pub[1]}")}" data-gc="event/library/release/{e(slug)}">{e(pub[2])}</a>')
+            f'aria-label="{e(f"{pub[2]}: {pub[1]}")}" data-gc="event/library/{kind}/{e(slug)}">{e(pub[2])}</a>')
 
-def diss_link_html(slug, title):
-    hit = DISS_LINKS.get(slug)
-    if not hit:
+def diss_link_html(slug, title, *, song_slug=None, song_title=None):
+    """Release-page links use the release slug. Song pages may override with a song-specific
+    dissertation and/or thesis; otherwise they inherit the release links."""
+    if song_slug and (song_slug in SONG_DISS_LINKS or song_slug in SONG_LIB_LINKS):
+        hit = SONG_DISS_LINKS.get(song_slug)
+        pub = lib_link_a(song_slug, kind="song")
+        use_slug, use_title, kind = song_slug, (song_title or title), "song"
+    else:
+        hit = DISS_LINKS.get(slug)
         pub = lib_link_a(slug)
+        use_slug, use_title, kind = slug, title, "release"
+    if not hit:
         return f'<p class="diss-link">{pub}</p>' if pub else ""
-    pub = lib_link_a(slug)
     if pub: pub = " " + pub   # public thesis/essay link sits right after the members-only link
     return (f'<p class="diss-link"><a class="btn-alt" href="{e(hit[1])}" target="_blank" rel="noopener" '
-            f'aria-label="{e(f"{DISS_LINK_LABEL}: {title}, on Patreon (opens in a new tab)")}" '
-            f'data-gc="event/dissertation/release/{e(slug)}">{DISS_LINK_LABEL}{NT}</a>{pub}</p>')
+            f'aria-label="{e(f"{DISS_LINK_LABEL}: {use_title}, on Patreon (opens in a new tab)")}" '
+            f'data-gc="event/dissertation/{kind}/{e(use_slug)}">{DISS_LINK_LABEL}{NT}</a>{pub}</p>')
 
 DISS_LINKS = {}   # set in main()
+SONG_DISS_LINKS = {}   # song slug -> (title, patreon_url); set in main()
 
 # ---- Public library: essays approved for free, full-text publication on the site (content/library.json) ----
-LIB_LINKS = {}   # release slug -> (essay slug, title); set in main()
+LIB_LINKS = {}   # release slug -> (essay slug, title, label); set in main()
+SONG_LIB_LINKS = {}   # song slug -> (essay slug, title, label); set in main()
 
 def load_library():
     fp = ROOT / "content" / "library.json"
@@ -1258,8 +1277,12 @@ def load_library():
     for x in (json.loads(fp.read_text()).get("essays") or []) if fp.exists() else []:
         sl, t, f = (x.get("slug") or "").strip(), (x.get("title") or "").strip(), (x.get("file") or "").strip()
         if not (sl and t and f and re.match(r"^[a-z0-9-]+$", sl)): continue
+        song = (x.get("song") or "").strip() or None
+        if song and not re.match(r"^[a-z0-9-]+$", song):
+            print(f"library.json: song {song!r} for {sl!r} ignored (bad slug)"); song = None
         out.append({"slug": sl, "title": t, "description": (x.get("description") or "").strip(),
                     "file": ROOT / "content" / f, "release": x.get("release"),
+                    "song": song,
                     "release_label": (x.get("release_label") or "Read the dissertation").strip(), "omit": list(x.get("omit") or []),
                     "short_title": (x.get("short_title") or "").strip() or None,
                     "members_link": x.get("members_link") if isinstance((x.get("members_link") or {}).get("url"), str)
@@ -1373,7 +1396,14 @@ def build_library(releases, site, v, has_about):
         if rel and rel.get("cover"): ld["image"] = r_og[0]
         hd = head(root, title=f"{short} — {LIB_TITLE} — {ARTIST}", desc=desc, url=u, og_image=r_og[0], og_alt=r_og[1], og_type="article",
                   css_v=v["css"], jsonld=ld, extra=LIB_CSS, crumbs=[("Home", site), (LIB_TITLE, site + "library/"), (short, u)])
-        rel_html = (f'<p class="essay-rel">On <a href="{root}release/{rel["slug"]}/">{e(rel["title"])}</a> by {ARTIST}</p>' if rel else "")
+        song_html = ""
+        if x.get("song"):
+            stitle = next((t["title"] for r0 in releases for t in r0.get("tracks") or [] if SONGS.get(t.get("isrc")) == x["song"]), None)
+            if stitle:
+                song_html = f'<p class="essay-rel">On <a href="{root}song/{x["song"]}/">{e(stitle)}</a> by {ARTIST}</p>'
+            elif rel:
+                print(f"library.json: song {x['song']!r} for {x['slug']!r} has no song page; linking the release")
+        rel_html = song_html or (f'<p class="essay-rel">On <a href="{root}release/{rel["slug"]}/">{e(rel["title"])}</a> by {ARTIST}</p>' if rel else "")
         page = f'''{hd}
 <body class="library-page essay-page">
 {topbar(root, has_about, current="library")}
@@ -2440,7 +2470,7 @@ def build_song(sp, songs, site, today, v, has_about):
                       f'<p class="story-k">From the album <a href="{root}release/{r["slug"]}/">{e(r["title"])}</a></p><p class="blurb">{e(r["blurb"])}</p>')
     else:
         story_html = ""
-    diss = diss_link_html(r["slug"], r["title"])
+    diss = diss_link_html(r["slug"], r["title"], song_slug=sp["slug"], song_title=t["title"])
     n = len(r["tracks"])
     track_of = "" if single else f" · track {t['n']} of {n}"
     credits = (f'<div><dt>Artist</dt><dd>{ARTIST}</dd></div>'
@@ -2861,6 +2891,10 @@ footer{{padding:22px clamp(16px,4vw,40px);color:#a3a2b3;font-size:.9rem;border-t
             # library articles keyed by release when possible; song/press by their slug or parent release
             slug = parts[1]
             lastmod[u] = by_slug.get(slug, next((d for s, d in by_slug.items() if s in slug or slug in s), newest))
+            if parts[0] == "library":
+                lib_rel = next((x.get("release") for x in load_library() if x["slug"] == slug), None)
+                if lib_rel in by_slug:
+                    lastmod[u] = by_slug[lib_rel]
         else:
             lastmod[u] = newest
     # stable unique order
@@ -2968,9 +3002,11 @@ def main(site_url="https://bfo-mantis.github.io/", images=True):
         build_images(releases, f"{ns} songs · {ni} instrumentals")
     _LYRICS_CACHE.clear()
     v = {"css": asset_hash("css/style.css"), "js": asset_hash("js/app.js")}
-    global SEARCH_V, DISCORD, MEMBERS, PATREON, LOUNGE_CTA, DISS_LINKS, LIB_LINKS
-    DISS_LINKS = dissertation_links({r["slug"] for r in releases})
-    LIB_LINKS = {x["release"]: (x["slug"], x["title"], x["release_label"]) for x in load_library() if x.get("release") in {r["slug"] for r in releases}}
+    global SEARCH_V, DISCORD, MEMBERS, PATREON, LOUNGE_CTA, DISS_LINKS, LIB_LINKS, SONG_DISS_LINKS, SONG_LIB_LINKS
+    DISS_LINKS, SONG_DISS_LINKS = dissertation_links({r["slug"] for r in releases})
+    LIB_LINKS = {x["release"]: (x["slug"], x["title"], x["release_label"]) for x in load_library()
+                 if x.get("release") in {r["slug"] for r in releases} and not x.get("song")}
+    SONG_LIB_LINKS = {x["song"]: (x["slug"], x["title"], x["release_label"]) for x in load_library() if x.get("song")}
     DISCORD = data.get("discord_url")
     MEMBERS = data.get("members_url"); PATREON = data.get("donate_url")
     global HAS_SUPPORTERS
@@ -2981,6 +3017,10 @@ def main(site_url="https://bfo-mantis.github.io/", images=True):
     global SONGS
     songs = load_song_pages(releases)
     SONGS = {x["isrc"]: x["slug"] for x in songs}
+    DISS_LINKS, SONG_DISS_LINKS = dissertation_links({r["slug"] for r in releases}, {x["slug"] for x in songs})
+    for sl in list(SONG_LIB_LINKS):
+        if sl not in {x["slug"] for x in songs}:
+            print(f"library.json: song {sl!r} has no song page; no song-page thesis link")
     build_home(releases, site, today, v, has_about, about, data.get("donate_url"), data.get("email_signup_url"))
     rel = ROOT / "release"
     keep = {r["slug"] for r in releases}
