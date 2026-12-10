@@ -578,6 +578,146 @@
    "text": "official",
    "source_sha256": "4a3e90e6414b660f310c16543661821aca63c777cab47d01e223d7ed64b87c3e",
    "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u and corpus catalog authorized/songs/sovereign-heart-of-fire; track of Sovereign Heart of Fire, ISRC QT6HR2651314."
+  },
+  {
+   "slug": "one-man-invictus",
+   "isrc": "QT6HN2654612",
+   "title": "One Man (Invictus)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "847c38d40a1a0ea1af78943e00ebdffe29c64b5b5ed17cb3e127dc8fd6067269",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-invictus status \"official approved by user\"; track 1 of One Man INVICTUS, ISRC QT6HN2654612. Site override keeps the existing lyrics_edits.json redactions (nine redaction markers); source_sha256 is the unredacted official file."
+  },
+  {
+   "slug": "one-man-at-the-gallows",
+   "isrc": "QT6HN2654613",
+   "title": "One Man (At the Gallows)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "be309a8dd880b221496331b05b9a0a89d852389c24f8b595431b6ee31ccdaf7b",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-at-the-gallows status \"official approved by user\"; track 2 of One Man INVICTUS, ISRC QT6HN2654613."
+  },
+  {
+   "slug": "one-man-stood",
+   "isrc": "QT6HN2654614",
+   "title": "One Man (Stood)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "a79fb14c43e5276ae7cba674db6d2928b5bdcc3df425bcc7615c7856f32c4f3f",
+   "approval_note": "Official approved (2026-11-22) per POL-7 auto-approval on verification; user decision t288u + t322u; corpus catalog registry songs.one-man-stood; track 3 of One Man INVICTUS, ISRC QT6HN2654614."
+  },
+  {
+   "slug": "one-man-burned",
+   "isrc": "QT6HN2654615",
+   "title": "One Man (Burned)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "8b302f5f5a355147c08fa9c1a146593223670fa371ff7e7d01f1f7e64e426bcf",
+   "approval_note": "Official approved (2026-11-22) per POL-7 auto-approval on verification; user decision t288u + t322u; corpus catalog registry songs.one-man-burned; track 4 of One Man INVICTUS, ISRC QT6HN2654615."
+  },
+  {
+   "slug": "one-man-conviction",
+   "isrc": "QT6HN2654616",
+   "title": "One Man (Conviction)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "b35287872b8e33866e688e725e49a7f8ea2a98a2c3e33c0bda540939e7a89ec7",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-conviction status \"official approved by user\"; track 5 of One Man INVICTUS, ISRC QT6HN2654616."
+  },
+  {
+   "slug": "one-man-the-ghost",
+   "isrc": "QT6HN2654617",
+   "title": "One Man (The Ghost)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "9d088015c01c43f82867fdab5fa15cb628412893a10463717cf97a786d0be746",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-the-ghost status \"official approved by user\"; track 6 of One Man INVICTUS, ISRC QT6HN2654617."
+  },
+  {
+   "slug": "one-man-frantic",
+   "isrc": "QT6HN2654618",
+   "title": "One Man (FRANTIC)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-12-04",
+   "text": "redacted (T&C pair)",
+   "source_sha256": "71a7cee80de642b6afa57366caeccaff3212bd2996d1472a43b232d354b53946",
+   "approval_note": "Official approved (Zach, 2026-12-04) per Grok Bot chat t470u 6b; FULL + REDACTED pair. Public text = corpus lyrics_REDACTED_tc.txt (T&C version for public display), as with Blood for the Beast; track 7 of One Man INVICTUS, ISRC QT6HN2654618."
+  },
+  {
+   "slug": "one-man-the-swamp-fox",
+   "isrc": "QT6HN2654619",
+   "title": "One Man (The Swamp Fox)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "a6dc9c716e0b0dc6827b8386326594e0200402d33ab18ba5c8c7169899888d35",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-the-swamp-fox status \"official approved by user\"; track 8 of One Man INVICTUS, ISRC QT6HN2654619."
+  },
+  {
+   "slug": "one-man-gandhi",
+   "isrc": "QT6HN2654620",
+   "title": "One Man (Gandhi)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "fb87b7a8819f58953f2852f01f6a3cf25efc04f48b5483cb43cdb6b15470a026",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-gandhi status \"official approved by user\"; track 9 of One Man INVICTUS, ISRC QT6HN2654620."
+  },
+  {
+   "slug": "one-song-devotion",
+   "isrc": "QT6HN2654621",
+   "title": "One Song (Devotion)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "8a3afa31bd2837534cec5acf2a79b78c70b7f1ada2423355bd316662a6a5221f",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-song-devotion status \"official approved by user\"; track 10 of One Man INVICTUS, ISRC QT6HN2654621."
+  },
+  {
+   "slug": "one-man-leonidas",
+   "isrc": "QT6HN2654622",
+   "title": "One Man (Leonidas)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-22",
+   "text": "official",
+   "source_sha256": "ee6f86d14e22d39deb1b1211348d27b9a1f8046ce5a5126e038e5b0a1f09118f",
+   "approval_note": "Official approved (2026-11-22) per POL-7 auto-approval on verification; user decision t288u + t322u; corpus catalog registry songs.one-man-leonidas; track 11 of One Man INVICTUS, ISRC QT6HN2654622."
+  },
+  {
+   "slug": "one-man-immortal-stand",
+   "isrc": "QT6HN2654623",
+   "title": "One Man (Immortal Stand)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "b9914cc2ecc1ee522c9ed93f226b8ab7a6852ccd997cf9a18435a0c5c1b69458",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-immortal-stand status \"official approved by user\"; track 12 of One Man INVICTUS, ISRC QT6HN2654623."
+  },
+  {
+   "slug": "one-man-defiance",
+   "isrc": "QT6HN2654624",
+   "title": "One Man (Defiance)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "ba32b6f65a7cbe1ee7a9091e820da95adba929548ec740bda21ac725a3043e9c",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-defiance status \"official approved by user\"; track 13 of One Man INVICTUS, ISRC QT6HN2654624."
+  },
+  {
+   "slug": "one-man-nation-under-god",
+   "isrc": "QT6HN2654626",
+   "title": "One Man Nation (Under God)",
+   "release": "one-man-invictus",
+   "approved_on": "2026-11-14",
+   "text": "official",
+   "source_sha256": "297737a14ac989f27e782331dfe14b9ed7ac47b6ab651bfc699ab7d550c001be",
+   "approval_note": "Official approved lyrics (Zach, 2026-11-14) per Grok Bot chat t282u; corpus catalog registry songs.one-man-nation-under-god status \"official approved by user\"; track 15 of One Man INVICTUS, ISRC QT6HN2654626."
   }
  ]
 }
