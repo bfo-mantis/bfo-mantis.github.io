@@ -6,7 +6,16 @@
     <atom:link href="https://bfo-mantis.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>New songs and instrumentals from bfo.mantis (bfo.mantis Records).</description>
     <language>en</language>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 -0700</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 -0700</lastBuildDate>
+    <item>
+      <title>Collision (single)</title>
+      <link>https://bfo-mantis.github.io/release/collision/</link>
+      <guid isPermaLink="true">https://bfo-mantis.github.io/release/collision/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0700</pubDate>
+      <category>Metal</category>
+      <description>Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies.</description>
+      <enclosure url="https://bfo-mantis.github.io/assets/covers/collision-800.jpg" type="image/jpeg" length="98841"/>
+    </item>
     <item>
       <title>Raise the Loaf (single)</title>
       <link>https://bfo-mantis.github.io/release/raise-the-loaf/</link>
