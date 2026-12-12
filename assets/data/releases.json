@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-12T10:11:27",
+ "generated": "2026-12-12T14:10:27",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -232,7 +232,7 @@
    "release_date_display": "December 11, 2026",
    "genre": "Metal",
    "label": "bfo.mantis Records",
-   "upc": null,
+   "upc": "7316484167782",
    "listen_url": null,
    "listen_source": null,
    "store_links": [
@@ -243,6 +243,14 @@
     {
      "name": "Apple Music",
      "url": "https://music.apple.com/us/album/collision-single/6843805074?app=music"
+    },
+    {
+     "name": "iTunes",
+     "url": "https://music.apple.com/us/album/collision-single/6843805074?app=itunes"
+    },
+    {
+     "name": "iHeartRadio",
+     "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/collision-453491224"
     }
    ],
    "cover": {
@@ -261,7 +269,7 @@
     {
      "n": 1,
      "title": "Collision",
-     "isrc": "PENDING-COLLISION-01",
+     "isrc": "QZZ662684286",
      "lyrics": "lyrics",
      "lyrics_source": "artist",
      "blurb": "Collision is a metal anthem about rising from the wreckage of your dreams. The mountain laughs and the tide drowns every rule, until a war drum cracks in the chest and the beast chained inside the core comes loose. Worlds collide in flame and soul. Scars are thunder, pain is gold, and the one they carved a grave for becomes the avalanche, the tidal wave, the collision every universe craves, and then goes to claim the skies.",
