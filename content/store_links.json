@@ -831,5 +831,23 @@
    "service": "TIDAL",
    "url": "https://tidal.com/album/577227505"
   }
+ ],
+ "collision": [
+  {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/5oQbQl5iS4J4ZTxoNvay8Q"
+  },
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/collision-single/6843805074?app=music"
+  },
+  {
+   "service": "iTunes",
+   "url": "https://music.apple.com/us/album/collision-single/6843805074?app=itunes"
+  },
+  {
+   "service": "iHeartRadio",
+   "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/collision-453491224"
+  }
  ]
 }
