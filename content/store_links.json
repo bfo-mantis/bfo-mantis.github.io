@@ -831,5 +831,15 @@
    "service": "TIDAL",
    "url": "https://tidal.com/album/577227505"
   }
+ ],
+ "collision": [
+  {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/5oQbQl5iS4J4ZTxoNvay8Q"
+  },
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/collision-single/6843805074?app=music"
+  }
  ]
 }
