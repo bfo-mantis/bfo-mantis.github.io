@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-12T14:10:27",
+ "generated": "2026-12-14T10:12:57",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -243,6 +243,10 @@
     {
      "name": "Apple Music",
      "url": "https://music.apple.com/us/album/collision-single/6843805074?app=music"
+    },
+    {
+     "name": "YouTube Music",
+     "url": "https://music.youtube.com/watch?v=_nR9r85y-zM"
     },
     {
      "name": "iTunes",
