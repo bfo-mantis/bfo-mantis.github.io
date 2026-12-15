@@ -26,4 +26,4 @@ The outro closes the case in scripture's own terms. "Not by the mark." Revelatio
 
 The totality of the lyric is most accurately viewed through the single lens of *the unbent knee*. Social-psychologically, the song shows that rule is kept by rituals the ruled perform themselves (the courteous square, the festival of names, the polite permission), and that those rituals end when one person refuses to perform them. Theologically, it grounds that refusal in ownership: a person bought by God is unbought by every throne, and the knee that will not bow to Baal will not bow to a warden either. The social reading explains why asking never works. The theological reading explains why the listener never needed to ask. The title states the result as a rule with no exceptions: "The only way that ever kept a people free / Is the unbought no, the unbent knee".
 
-Read the full dissertation (members only): PATREON_URL_TBD
+Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-178287876
