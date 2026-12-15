@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-13T09:21:28",
+ "generated": "2026-12-14T20:04:45",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -243,6 +243,10 @@
     {
      "name": "Apple Music",
      "url": "https://music.apple.com/us/album/collision-single/6843805074?app=music"
+    },
+    {
+     "name": "YouTube Music",
+     "url": "https://music.youtube.com/watch?v=_nR9r85y-zM"
     },
     {
      "name": "iTunes",
@@ -856,6 +860,7 @@
      "lyrics": "lyrics",
      "youtube_music_url": "https://music.youtube.com/watch?v=RXX3WOO5qT8",
      "youtube_url": "https://www.youtube.com/watch?v=RXX3WOO5qT8",
+     "lyrics_source": "artist",
      "blurb": "A cold-eyed sermon against polite compliance, arguing that ballots, petitions and good manners have never loosened a yoke. Its answer is refusal itself, held up as the one defense of liberty that has always worked.",
      "blurb_in_depth": null,
      "preview": "assets/audio/previews/the-only-way/01.mp3"

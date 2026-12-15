@@ -211,12 +211,29 @@ def apply_override_edits(isrc, text, edits, log):
     line that is only "\u27e6redacted-line:N\u27e7" for a whole line. Markers become the same structured tokens as DistroKid
     redactions. content/lyrics_edits.json -> tracks.<ISRC>.override_edits records each redaction (reason, count and a
     hash of the original text, no text) and the build checks the marker count against it."""
+    spec = (edits.get(isrc) or {}).get("override_edits", [])
+    # Display-only line hiding (e.g. a duplicate title line at the top of the official file): an override_edits record
+    # {"action": "delete_line", "line": N, "line_sha256_16": ...} removes line N (1-based, after section labels are
+    # dropped and blank edges trimmed) if its sha256 still matches. The override file itself stays byte-identical
+    # to the official text. Not counted as a redaction.
+    hide = [x for x in spec if x.get("action") == "delete_line"]
+    if hide:
+        import hashlib
+        lines = text.split("\n"); drop = set()
+        for x in hide:
+            n = x.get("line", 0)
+            if not 1 <= n <= len(lines):
+                log.append(f"{isrc} override L{n}: out of range, delete_line skipped"); continue
+            if hashlib.sha256(lines[n - 1].encode()).hexdigest()[:16] != x.get("line_sha256_16"):
+                log.append(f"{isrc} override L{n}: line changed, delete_line skipped"); continue
+            drop.add(n)
+        text = re.sub(r"\n{3,}", "\n\n", "\n".join(l for i, l in enumerate(lines, 1) if i not in drop)).strip("\n")
     found = 0
     def sub(m):
         nonlocal found; found += 1
         return _tok(int(m.group(2)), bool(m.group(1)))
     out = _MARK.sub(sub, text)
-    expected = sum(e.get("count", 1) for e in (edits.get(isrc) or {}).get("override_edits", []))
+    expected = sum(e.get("count", 1) for e in spec if e.get("action") != "delete_line")
     if found != expected:
         log.append(f"{isrc}: {found} redaction markers in override, {expected} recorded in lyrics_edits.json")
     return out
