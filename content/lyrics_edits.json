@@ -725,6 +725,20 @@
      "reason": "duplicate title line at the top of the official lyrics; hidden on display only (Zach via Grok Bot, Dec 14, 2026)"
     }
    ]
+  },
+  "QT9XH2672257": {
+   "release_title": "DANGEROUS",
+   "track_title": "Counted as Cast",
+   "edits": [],
+   "override_edits": [
+    {
+     "line": 1,
+     "type": "cleanup",
+     "action": "delete_line",
+     "line_sha256_16": "bb84e6bf335d0d32",
+     "reason": "duplicate title line at the top of the official lyrics; hidden on display only (Zach via Grok Bot, Dec 14, 2026)"
+    }
+   ]
   }
  }
 }
