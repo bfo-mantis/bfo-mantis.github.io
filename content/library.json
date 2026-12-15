@@ -92,6 +92,23 @@
       ],
       "approved": "Zach's standing Monday-publish order (Grok Bot chat, Dec 4, 2026, t478u): publish unless changes or a hold were requested; none were. Status was pending-review.",
       "short_title": "Tha Last Thunderbolt thesis"
+    },
+    {
+      "slug": "the-only-way-thesis",
+      "title": "Thesis: Not by Request: The Unbent Knee as Social Fact and Theological Fidelity in \"The Only Way\"",
+      "description": "A thesis on how The Only Way by bfo.mantis treats the unbent knee as both a social fact, the refusal to perform rituals of rule, and a theological fidelity, a person bought by God and unbought by every throne.",
+      "file": "library/the-only-way-thesis.md",
+      "release": "the-only-way",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-178287876"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-178287876"
+      ],
+      "approved": "Zach's standing Monday-publish order (weekly Library routine, Dec 14, 2026): publish unless changes or a hold were requested; none were. Status was pending-review.",
+      "short_title": "The Only Way thesis"
     }
   ]
 }
