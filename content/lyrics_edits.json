@@ -8,7 +8,8 @@
    "redact_span": "replace chars [start,end) of the line with [redacted]"
   },
   "safety": "line_sha256_16 must match the source line or the edit is skipped with a warning",
-  "override_edits": "tracks.<ISRC>.override_edits: redactions in content/lyrics_overrides text. The words are not stored in the repo; the override file holds a marker (⟦redacted:N⟧ span or ⟦redacted-line:N⟧ whole line). Records hold reason, count and a hash of the original text only."
+  "override_edits": "tracks.<ISRC>.override_edits: redactions in content/lyrics_overrides text. The words are not stored in the repo; the override file holds a marker (⟦redacted:N⟧ span or ⟦redacted-line:N⟧ whole line). Records hold reason, count and a hash of the original text only.",
+  "override_edits_delete_line": "tracks.<ISRC>.override_edits entries with action 'delete_line' hide one displayed line (line = 1-based line of the override text after section-label lines are dropped and blank edges trimmed; line_sha256_16 must match or the edit is skipped). Display only: the override file stays byte-identical to the official corpus text."
  },
  "tracks": {
   "QT9XH2672254": {
@@ -787,6 +788,34 @@
      "action": "redact_line",
      "line_sha256_16": "0924fde70f66a0a6",
      "reason": "incitement/call for violence against people or officials"
+    }
+   ]
+  },
+  "QT9XM2685551": {
+   "release_title": "The Only Way",
+   "track_title": "The Only Way",
+   "edits": [],
+   "override_edits": [
+    {
+     "line": 1,
+     "type": "cleanup",
+     "action": "delete_line",
+     "line_sha256_16": "dc564d2780fec79d",
+     "reason": "duplicate title line at the top of the official lyrics; hidden on display only (Zach via Grok Bot, Dec 14, 2026)"
+    }
+   ]
+  },
+  "QT9XH2672257": {
+   "release_title": "DANGEROUS",
+   "track_title": "Counted as Cast",
+   "edits": [],
+   "override_edits": [
+    {
+     "line": 1,
+     "type": "cleanup",
+     "action": "delete_line",
+     "line_sha256_16": "bb84e6bf335d0d32",
+     "reason": "duplicate title line at the top of the official lyrics; hidden on display only (Zach via Grok Bot, Dec 14, 2026)"
     }
    ]
   }
