@@ -470,7 +470,7 @@ def footer(root, js_v):
     dc_foot += (f'<a class="footer-link" href="{e(am)}" target="_blank" rel="noopener" data-gc="event/apple-music/footer">Apple Music{NT}</a>' if am else "")
     return f'''<footer class="footer">
   <p>Music, lyrics, artwork and audio previews &copy; {COPY_YEAR} {LABEL_NAME}. All rights reserved.</p>
-  <nav class="footer-nav" aria-label="Footer"><a class="footer-link" href="{root}help/">Ways to help</a><a class="footer-link" href="{root}community/">Community</a><a class="footer-link" href="{root}library/">Library</a><a class="footer-link" href="{root}lounge/">Lounge</a><a class="footer-link" href="{root}start/">Start here</a><a class="footer-link" href="{root}genres/">Genres</a>{dc_foot}<a class="footer-link" href="{root}merch/">Merch</a><a class="footer-link" href="{root}links/">Links</a><a class="footer-link" href="{root}press/">Press kit</a><a class="footer-link" href="{root}contact/">Contact</a></nav>
+  <nav class="footer-nav" aria-label="Footer"><a class="footer-link" href="{root}help/">Ways to help</a><a class="footer-link" href="{root}community/">Community</a><a class="footer-link" href="{root}library/">Library</a><a class="footer-link" href="{root}lounge/">Lounge</a><a class="footer-link" href="{root}start/">Start here</a><a class="footer-link" href="{root}genres/">Genres</a>{dc_foot}<a class="footer-link" href="{root}merch/">Merch</a><a class="footer-link" href="{root}links/">Links</a><a class="footer-link" href="{root}press/">Press kit</a><a class="footer-link" href="{root}contact/">Contact</a><a class="footer-link" href="{root}rights/">Rights</a></nav>
   <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -607,6 +607,16 @@ def site_verification_tags():
             print(f"site_config: {key} ignored (expected just the token, letters/digits/-/_)")
     return out
 
+# Google image metadata (Search Console "Image metadata"): every image in JSON-LD is an ImageObject that says who made it,
+# where its license/rights terms are (/rights/) and where to ask about licensing (/contact/).
+def image_object(url, site, **extra):
+    d = {"@type": "ImageObject", "contentUrl": url, "url": url, **extra}
+    d.update({"creator": {"@type": "Organization", "name": ARTIST, "url": site},
+              "license": site + "rights/", "acquireLicensePage": site + "contact/",
+              "copyrightNotice": f"© {ARTIST}. All rights reserved.", "creditText": ARTIST})
+    return d
+
+
 def release_jsonld(r, site):
     url = f"{site}release/{r['slug']}/"
     d = {"@context": "https://schema.org", "@type": "MusicAlbum", "@id": url + "#release", "name": r["title"], "url": url,
@@ -620,13 +630,11 @@ def release_jsonld(r, site):
              for t in r["tracks"]]}}
     if r.get("genre"): d["genre"] = r["genre"]
     if r.get("cover"):
-        d["image"] = {"@type": "ImageObject", "contentUrl": site + r["cover"]["jpg"], "url": site + r["cover"]["jpg"],
-                      "width": r["cover"].get("width", 800), "height": r["cover"].get("height", 800),
-                      "caption": f"Cover art for {r['title']} by {ARTIST}",
-                      "copyrightHolder": {"@type": "Organization", "name": LABEL_NAME},
-                      "copyrightYear": int(r["release_date"][:4]),
-                      "copyrightNotice": f"Artwork © {r['release_date'][:4]} {LABEL_NAME}. All rights reserved.",
-                      "creditText": LABEL_NAME}
+        d["image"] = image_object(site + r["cover"]["jpg"], site,
+                      width=r["cover"].get("width", 800), height=r["cover"].get("height", 800),
+                      caption=f"Cover art for {r['title']} by {ARTIST}",
+                      copyrightHolder={"@type": "Organization", "name": LABEL_NAME},
+                      copyrightYear=int(r["release_date"][:4]))
     d["recordLabel"] = {"@type": "Organization", "name": r.get("label") or LABEL_NAME, "url": site, "@id": site.rstrip("/") + "/#label"}
     if r.get("blurb"): d["description"] = r["blurb"]
     d["copyrightHolder"] = {"@type": "Organization", "name": LABEL_NAME, "url": site, "@id": site.rstrip("/") + "/#label"}
@@ -1393,7 +1401,7 @@ def build_library(releases, site, v, has_about):
               "isPartOf": {"@type": "WebSite", "name": ARTIST, "url": site}}
         short = x.get("short_title") or x["title"]
         r_og = (site + f"assets/img/og/{rel['slug']}.jpg", f"Cover art for {rel['title']} by {ARTIST}") if rel and rel.get("cover") else (ogi, oga)
-        if rel and rel.get("cover"): ld["image"] = r_og[0]
+        if rel and rel.get("cover"): ld["image"] = image_object(r_og[0], site)
         hd = head(root, title=f"{short} — {LIB_TITLE} — {ARTIST}", desc=desc, url=u, og_image=r_og[0], og_alt=r_og[1], og_type="article",
                   css_v=v["css"], jsonld=ld, extra=LIB_CSS, crumbs=[("Home", site), (LIB_TITLE, site + "library/"), (short, u)])
         song_html = ""
@@ -2338,6 +2346,33 @@ def build_contact(site, v, has_about, press_contact):
     (ROOT / "contact" / "index.html").write_text(page)
     return url
 
+def build_rights(site, v, has_about):
+    """rights/: short rights statement; the license URL used by the image structured data."""
+    root = "../"; url = site + "rights/"
+    desc = f"Rights for {ARTIST}: all music, lyrics, cover art and images on this site are © {ARTIST}, all rights reserved."
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "name": f"Rights — {ARTIST}", "url": url,
+          "description": desc, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": ARTIST, "url": site}, "about": music_group(site)}
+    hd = head(root, title=f"Rights — {ARTIST}", desc=desc, url=url, og_image=site + "assets/img/og/home.jpg",
+              og_alt=f"{ARTIST} wordmark over a collage of cover art", css_v=v["css"], jsonld=ld, crumbs=[("Home", site), ("Rights", url)])
+    page = f"""{hd}
+<body class="contact-page rights-page">
+{topbar(root, has_about)}
+<main id="main">
+  <section class="section lounge contact" aria-labelledby="rights-title">
+    <a class="back" href="{root}"><span aria-hidden="true">←</span> Home</a>
+    <p class="eyebrow">bfo.mantis</p>
+    <div class="lounge-title"><h1 id="rights-title">Rights</h1></div>
+    <p class="support-line">All music, lyrics, cover art and images on this site are &copy; {ARTIST}. All rights reserved.</p>
+    <p class="support-line">For licensing or usage requests, please get in touch through the <a href="{root}contact/">contact page</a>.</p>
+  </section>
+</main>
+
+{footer(root, v["js"])}"""
+    (ROOT / "rights").mkdir(exist_ok=True)
+    (ROOT / "rights" / "index.html").write_text(page)
+    return url
+
+
 def build_about(releases, site, v, has_about, about, tagline):
     """about/: the same approved bio as the homepage About section and the press kit, plus existing links."""
     if not has_about: return None
@@ -2411,7 +2446,7 @@ def song_jsonld(sp, site):
     if pub_isrc(t.get("isrc")): d["isrcCode"] = t["isrc"]
     if r.get("genre"): d["genre"] = r["genre"]
     if r.get("label"): d["recordLabel"] = {"@type": "Organization", "name": r["label"]}
-    if r.get("cover"): d["image"] = site + r["cover"]["jpg"]
+    if r.get("cover"): d["image"] = image_object(site + r["cover"]["jpg"], site, caption=f"Cover art for {r['title']} by {ARTIST}")
     if t.get("preview"): d["audio"] = {"@type": "AudioObject", "contentUrl": site + t["preview"], "encodingFormat": "audio/mpeg", "description": "30-second preview"}
     vid = yt_id(t.get("visualizer_url"))
     if vid:
@@ -2875,7 +2910,7 @@ footer{{padding:22px clamp(16px,4vw,40px);color:#a3a2b3;font-size:.9rem;border-t
     for r in releases:
         u = f"{site}release/{r['slug']}/"
         urls.append(u); lastmod[u] = r["release_date"]
-    for path in ["genres/", "lounge/", "press/", "links/", "community/", "help/", "start/", "merch/", "lounge/sample/"]:
+    for path in ["genres/", "lounge/", "press/", "links/", "community/", "help/", "start/", "merch/", "lounge/sample/", "rights/"]:
         u = site + path
         urls.append(u); lastmod[u] = newest
     if HAS_SUPPORTERS:
@@ -3046,6 +3081,7 @@ def main(site_url="https://bfo-mantis.github.io/", images=True):
     song_urls = build_songs(releases, songs, site, today, v, has_about)
     press_urls = build_release_presses(releases, site, today, v, has_about, data.get("press_contact"))
     extra = [build_releases_index(releases, site, today, v, has_about, songs), build_contact(site, v, has_about, data.get("press_contact")),
+             build_rights(site, v, has_about),
              build_about(releases, site, v, has_about, about, tagline)]
     build_genre_index(site)
     n_feed = build_feed(releases, site, today)
