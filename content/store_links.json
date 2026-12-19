@@ -853,5 +853,19 @@
    "service": "iHeartRadio",
    "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/collision-453491224"
   }
+ ],
+ "1776-invictus-vol-1": [
+  {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/6jRMjUOnariVJCUQHCyv9L"
+  },
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/1776-invictus-vol-1/6840824152?app=music"
+  },
+  {
+   "service": "YouTube Music",
+   "url": "https://music.youtube.com/watch?v=EJuaEoi9tFY"
+  }
  ]
 }
