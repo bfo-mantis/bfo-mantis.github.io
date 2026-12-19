@@ -804,6 +804,14 @@
   {
    "service": "YouTube Music",
    "url": "https://music.youtube.com/watch?v=L1fBPzNhBWI"
+  },
+  {
+   "service": "iHeartRadio",
+   "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/raise-the-loaf-451498774"
+  },
+  {
+   "service": "TIDAL",
+   "url": "https://tidal.com/album/583382935"
   }
  ],
  "heat-in-the-bone": [
@@ -852,6 +860,10 @@
   {
    "service": "iHeartRadio",
    "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/collision-453491224"
+  },
+  {
+   "service": "TIDAL",
+   "url": "https://tidal.com/album/585600664"
   }
  ],
  "1776-invictus-vol-1": [
@@ -866,6 +878,14 @@
   {
    "service": "YouTube Music",
    "url": "https://music.youtube.com/watch?v=EJuaEoi9tFY"
+  },
+  {
+   "service": "iHeartRadio",
+   "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/1776-invictus-vol-1-451525275"
+  },
+  {
+   "service": "TIDAL",
+   "url": "https://tidal.com/album/583406171"
   }
  ]
 }

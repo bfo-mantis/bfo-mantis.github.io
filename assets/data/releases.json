@@ -1,6 +1,6 @@
 {
  "artist": "bfo.mantis",
- "generated": "2026-12-19T07:11:16",
+ "generated": "2026-12-19T10:06:41",
  "donate_url": "https://www.patreon.com/c/bfo_mantis",
  "members_url": "https://www.patreon.com/c/bfo_mantis/membership",
  "email_signup_url": null,
@@ -62,6 +62,14 @@
     {
      "name": "YouTube Music",
      "url": "https://music.youtube.com/watch?v=EJuaEoi9tFY"
+    },
+    {
+     "name": "TIDAL",
+     "url": "https://tidal.com/album/583406171"
+    },
+    {
+     "name": "iHeartRadio",
+     "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/1776-invictus-vol-1-451525275"
     }
    ],
    "cover": {
@@ -266,6 +274,10 @@
      "url": "https://music.apple.com/us/album/collision-single/6843805074?app=itunes"
     },
     {
+     "name": "TIDAL",
+     "url": "https://tidal.com/album/585600664"
+    },
+    {
      "name": "iHeartRadio",
      "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/collision-453491224"
     }
@@ -326,6 +338,14 @@
     {
      "name": "YouTube Music",
      "url": "https://music.youtube.com/watch?v=L1fBPzNhBWI"
+    },
+    {
+     "name": "TIDAL",
+     "url": "https://tidal.com/album/583382935"
+    },
+    {
+     "name": "iHeartRadio",
+     "url": "https://www.iheart.com/artist/bfomantis-51258457/albums/raise-the-loaf-451498774"
     }
    ],
    "cover": {
