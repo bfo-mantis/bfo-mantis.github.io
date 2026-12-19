@@ -887,5 +887,23 @@
    "service": "TIDAL",
    "url": "https://tidal.com/album/583406171"
   }
+ ],
+ "when-called-upon": [
+  {
+   "service": "Spotify",
+   "url": "https://open.spotify.com/album/6FY1NNTkLo0rt4Apo51v7X"
+  },
+  {
+   "service": "Apple Music",
+   "url": "https://music.apple.com/us/album/when-called-upon-single/6848698530?app=music"
+  },
+  {
+   "service": "iTunes",
+   "url": "https://music.apple.com/us/album/when-called-upon-single/6848698530?app=itunes"
+  },
+  {
+   "service": "YouTube Music",
+   "url": "https://music.youtube.com/watch?v=TlMfR36JtcY"
+  }
  ]
 }
