@@ -109,6 +109,24 @@
       ],
       "approved": "Zach's standing Monday-publish order (weekly Library routine, Dec 14, 2026): publish unless changes or a hold were requested; none were. Status was pending-review.",
       "short_title": "The Only Way thesis"
+    },
+    {
+      "slug": "the-rebel-prayer-thesis",
+      "title": "Thesis: Knees Like Iron: The Kneeling Prayer as Social Stand and Theological Obedience in \"The Rebel Prayer\"",
+      "description": "A thesis on how The Rebel Prayer by bfo.mantis treats one person's kneeling prayer as both a social stand that others can see and join, and a theological obedience to God.",
+      "file": "library/the-rebel-prayer-thesis.md",
+      "release": "sovereign-heart-of-fire",
+      "song": "the-rebel-prayer",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-179002721"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-179002721"
+      ],
+      "approved": "Zach's standing Monday-publish order (Grok Bot chat, Dec 4, 2026, t478u): publish unless changes or a hold were requested; none were. Status was pending-review.",
+      "short_title": "The Rebel Prayer thesis"
     }
   ]
 }
