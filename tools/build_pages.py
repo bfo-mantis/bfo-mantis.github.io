@@ -1335,6 +1335,7 @@ LIB_CSS = ('\n<style>.library .lib-list{list-style:none;padding:0;margin:0;displ
            '.essay .essay-rel{margin:0 0 clamp(24px,4vw,38px);color:var(--muted)}.essay .essay-rel a{color:var(--accent)}'
            '.essay-body{max-width:68ch;color:#d4d3de;line-height:1.7;font-size:1.04rem}'
            '.essay-body p{margin:0 0 1.1em}.essay-body h2,.essay-body h3{color:var(--text);font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.3;margin:1.8em 0 .6em}'
+           '.library .lib-read-first .lib-read-first-label{margin:0 0 6px;color:var(--accent)}'
            '.essay-body ul{margin:0 0 1.2em;padding-left:1.2em}.essay-body li{margin:0 0 .7em}.essay-body strong,.essay-body em{color:var(--text)}</style>')
 
 LIB_TITLE = "Library"
@@ -1351,6 +1352,29 @@ def _shift_headings(body):
     d = min(lv) - 2
     return re.sub(r"<(/?)h([2-6])>", lambda m: f"<{m.group(1)}h{int(m.group(2)) - d}>", body)
 
+# ---- bfo.mantis Manifesto: public, at the top of the Library as "Read First" (Zach, Dec 25, 2026) ----
+# Source: content/library/manifesto.txt, rendered verbatim. Blank lines separate paragraphs; a single
+# newline inside a paragraph (Markdown hard line break, two trailing spaces) becomes a visible <br>.
+MANIFESTO_FILE = ROOT / "content" / "library" / "manifesto.txt"
+MANIFESTO_SLUG = "manifesto"
+MANIFESTO_LABEL = "Read First"
+
+def load_manifesto():
+    if not MANIFESTO_FILE.exists(): return None
+    src = MANIFESTO_FILE.read_text(encoding="utf-8").replace("\r\n", "\n").strip("\n")
+    blocks = [b for b in re.split(r"\n[ \t]*\n", src) if b.strip()]
+    if not blocks: return None
+    title = blocks[0].strip()
+    out = []
+    for b in blocks[1:]:
+        lines = [ln.rstrip() for ln in b.split("\n")]
+        inner = "<br>\n      ".join(e(ln) for ln in lines)
+        if len(lines) == 1 and re.match(r"^[IVXLC]+\.\s", lines[0].strip()):
+            out.append(f"<h2>{inner}</h2>")
+        else:
+            out.append(f"<p>{inner}</p>")
+    return {"title": title, "body": "\n      ".join(out)}
+
 def build_library(releases, site, v, has_about):
     lib = load_library()
     if not lib: return []
@@ -1363,6 +1387,10 @@ def build_library(releases, site, v, has_about):
     hd = head(root, title=f"{LIB_TITLE} — {ARTIST}", desc=LIB_LINE, url=url, og_image=ogi, og_alt=oga, css_v=v["css"], jsonld=ld, extra=LIB_CSS, crumbs=[("Home", site), (LIB_TITLE, url)])
     li = "".join(f'<li class="lib-item"><h2><a href="{x["slug"]}/">{e(x["title"])}</a></h2>'
                  + (f'<p>{e(x["description"])}</p>' if x["description"] else "") + "</li>" for x in lib)
+    mani = load_manifesto()
+    if mani:   # "Read First" entry goes first, before the existing Library entries
+        li = (f'<li class="lib-item lib-read-first"><p class="eyebrow lib-read-first-label">{MANIFESTO_LABEL}</p>'
+              f'<h2><a href="{MANIFESTO_SLUG}/">{e(mani["title"])}</a></h2></li>') + li
     page = f'''{hd}
 <body class="library-page">
 {topbar(root, has_about, current="library")}
@@ -1430,6 +1458,32 @@ def build_library(releases, site, v, has_about):
 {footer(root, v["js"])}'''
         (ROOT / "library" / x["slug"]).mkdir(parents=True, exist_ok=True)
         (ROOT / "library" / x["slug"] / "index.html").write_text(page)
+        urls.append(u)
+    if mani:
+        root = "../../"; u = f"{site}library/{MANIFESTO_SLUG}/"
+        desc = f"{MANIFESTO_LABEL}: {mani['title']}"
+        ld = {"@context": "https://schema.org", "@type": "Article", "@id": u + "#article", "headline": mani["title"], "url": u,
+              "description": desc, "inLanguage": "en", "isAccessibleForFree": True, "author": music_group(site),
+              "isPartOf": {"@type": "WebSite", "name": ARTIST, "url": site}}
+        hd = head(root, title=f"{mani['title']} — {LIB_TITLE} — {ARTIST}", desc=desc, url=u, og_image=ogi, og_alt=oga, og_type="article",
+                  css_v=v["css"], jsonld=ld, extra=LIB_CSS, crumbs=[("Home", site), (LIB_TITLE, site + "library/"), (MANIFESTO_LABEL, u)])
+        page = f'''{hd}
+<body class="library-page essay-page manifesto-page">
+{topbar(root, has_about, current="library")}
+<main id="main">
+  <article class="section essay" aria-labelledby="essay-title">
+    <a class="back" href="{root}library/"><span aria-hidden="true">←</span> Library</a>
+    <p class="eyebrow">{LIB_TITLE} · {MANIFESTO_LABEL}</p>
+    <h1 id="essay-title">{e(mani["title"])}</h1>
+    <div class="essay-body manifesto-body">
+      {mani["body"]}
+    </div>
+  </article>
+</main>
+
+{footer(root, v["js"])}'''
+        (ROOT / "library" / MANIFESTO_SLUG).mkdir(parents=True, exist_ok=True)
+        (ROOT / "library" / MANIFESTO_SLUG / "index.html").write_text(page)
         urls.append(u)
     return urls
 
