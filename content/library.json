@@ -127,6 +127,24 @@
       ],
       "approved": "Zach's standing Monday-publish order (Grok Bot chat, Dec 4, 2026, t478u): publish unless changes or a hold were requested; none were. Status was pending-review.",
       "short_title": "The Rebel Prayer thesis"
+    },
+    {
+      "slug": "the-ridge-thesis",
+      "title": "Thesis: Blood on the Doorway: Institutional Escalation and Moral Witness in \"The Ridge\"",
+      "description": "A thesis on how The Ridge by bfo.mantis reads the Ruby Ridge siege as institutional escalation that leaves blood on a household doorway, and as a moral witness that innocent blood cannot be washed clean.",
+      "file": "library/the-ridge-thesis.md",
+      "release": "the-ridge",
+      "song": "the-ridge",
+      "release_label": "Read the thesis",
+      "members_link": {
+        "label": "Read the full dissertation (members only)",
+        "url": "https://www.patreon.com/bfo_mantis/posts/dissertation-on-179693891"
+      },
+      "omit": [
+        "Read the full dissertation (members only): https://www.patreon.com/bfo_mantis/posts/dissertation-on-179693891"
+      ],
+      "approved": "Zach's standing Monday-publish order (Grok Bot chat, Dec 4, 2026, t478u): publish unless changes or a hold were requested; none were. Status was pending-review.",
+      "short_title": "The Ridge thesis"
     }
   ]
 }
