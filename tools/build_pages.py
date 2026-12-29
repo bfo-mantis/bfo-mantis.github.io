@@ -274,6 +274,10 @@ def updown(r, today):
     up = date.fromisoformat(r["release_date"]) > today
     return up, ("" if up else " hidden"), (" hidden" if up else "")
 
+def upcoming_span(up, content, css="js-upcoming"):
+    """Only future releases carry upcoming markup; released pages keep just the visible released text."""
+    return f'<span class="{css}">{content}</span>' if up else ""
+
 def genre_slug(g):
     """'Hip Hop/Rap' -> 'hip-hop-rap', 'Christian/Gospel' -> 'christian-gospel'."""
     return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", g).encode("ascii", "ignore").decode().lower()).strip("-") or "other"
@@ -296,7 +300,7 @@ def card(root, r, sizes, today, eager=False):
     n = len(r["tracks"])
     sub = (f"{n} track{'s' if n != 1 else ''} · " if r["type"] == "album" else "") + short_date(r["release_date"]) + (f" · {genre_link(root, r['genre'])}" if r.get("genre") else "")
     up, hid_up, _ = updown(r, today)
-    badge = f'<span class="badge js-upcoming"{hid_up}>Out {short_date(r["release_date"]).rsplit(",", 1)[0]}</span>'
+    badge = upcoming_span(up, "Out " + short_date(r["release_date"]).rsplit(",", 1)[0], "badge js-upcoming")
     return (f'<li class="card" data-date="{r["release_date"]}"><a class="card-link" href="{root}release/{r["slug"]}/">'
             f'<div class="art">{picture(root, r, sizes, eager, alt="")}{badge}</div>'
             f'<div class="info"><h3 class="title">{e(r["title"])}</h3></div></a><p class="sub">{sub}</p></li>')
@@ -699,6 +703,7 @@ def build_home(releases, site, today, v, has_about, about, donate_url=None, sign
             f" ({', '.join(genres[:5])}{' and more' if len(genres) > 5 else ''}), released on bfo.mantis Records.")
     latest = releases[0]
     up, hid_up, hid_rel = updown(latest, today)
+    latest_out_label = upcoming_span(up, "Out " + short_date(latest["release_date"]))
     ld = {"@context": "https://schema.org", **music_group(site),
           "album": [{"@type": "MusicAlbum", "name": r["title"], "url": f"{site}release/{r['slug']}/", "datePublished": r["release_date"]} for r in releases]}
     hd = head(root, title=f"{ARTIST} — Songs & Instrumentals", desc=desc, url=site, og_image=site + "assets/img/og/home.jpg",
@@ -776,7 +781,7 @@ def build_home(releases, site, today, v, has_about, about, donate_url=None, sign
         <a class="artist-link" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube (videos){EXT}{NT}</a></p>
       <a class="hero-latest" href="release/{latest['slug']}/" data-date="{latest['release_date']}">
         {picture(root, latest, "84px", eager=True, alt="")}
-        <span class="hl-text"><span class="k"><span class="js-released"{hid_rel}>Latest release</span><span class="js-upcoming"{hid_up}>Out {short_date(latest['release_date'])}</span></span>
+        <span class="hl-text"><span class="k"><span class="js-released"{hid_rel}>Latest release</span>{latest_out_label}</span>
         <span class="t">{e(latest['title'])}</span>
         <span class="s">{'Album' if latest['type'] == 'album' else 'Single'}{(' · ' + e(latest['genre'])) if latest.get('genre') else ''}</span></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -899,7 +904,7 @@ def build_release(releases, i, site, today, v, has_about):
         listen = (f'<a class="btn" href="{e(r["listen_url"])}" target="_blank" rel="noopener" data-gc="{presave_event(r, up)}">'
                   f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
                   # "Listen" once the release date has passed; "Pre-save / listen" only while it's upcoming (app.js flips these on the day)
-                  f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a>')
+                  f'<span class="js-released"{hid_rel}>Listen</span>{upcoming_span(up, 'Pre-save / listen')}{NT}</a>')
     else:
         listen = soon_label(r, up, hid_up)
     tracks = []
@@ -931,7 +936,7 @@ def build_release(releases, i, site, today, v, has_about):
                 tracks.append(f'<li id="t{t["n"]}">{pv_btn(t)}<span class="n">{t["n"]}</span>{bar}<span class="tt">{e(t["title"])}{tag}{tyt(t)}</span></li>')
     preview_bar, first = preview_main(root, r)
     n = len(r["tracks"])
-    facts = (f'<li><span><span class="js-released"{hid_rel}>Released</span><span class="js-upcoming"{hid_up}>Release date:</span></span> <time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></li>'
+    facts = (f'<li><span><span class="js-released"{hid_rel}>Released</span>{upcoming_span(up, 'Release date:')}</span> <time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></li>'
              + (f'<li><span>Genre</span> {genre_link(root, r["genre"])}</li>' if r.get("genre") else "")
              + f'<li>{n} track{"s" if n != 1 else ""}</li>'
              + ('<li class="fact-instr">Instrumental</li>' if r.get("category") == "instrumental" else "")
@@ -983,7 +988,7 @@ def build_release(releases, i, site, today, v, has_about):
       <p class="art-copy">Artwork &copy; {r["release_date"][:4]} {LABEL_NAME}. All rights reserved.</p></div>
     <div class="release-body">
       <a class="back" href="{root}#{anchor}"><span aria-hidden="true">←</span> All {more_label}</a>
-      <p class="eyebrow">{kind}<span class="js-upcoming"{hid_up}> · Upcoming</span></p>
+      <p class="eyebrow">{kind}{upcoming_span(up, ' · Upcoming')}</p>
       <h1 style="--fit:{word_fit(r["title"]) or 1}">{e(r["title"])}</h1>
       <p class="by">{ARTIST}</p>{f'{chr(10)}      <p class="blurb">{e(r["blurb"])}</p>' if r.get("blurb") else ""}
       {diss_link_html(r["slug"], r["title"])}<ul class="facts">{facts}</ul>
@@ -2024,6 +2029,7 @@ def build_links(releases, site, today, v, has_about, tagline):
     root = "../"; url = site + "links/"
     latest = releases[0]
     up, hid_up, hid_rel = updown(latest, today)
+    latest_out_label = upcoming_span(up, "Out " + short_date(latest["release_date"]))
     desc = f"Everything {ARTIST} in one place: the latest release, where to listen, the Members Lounge, the press kit and how to support."
     al = artist_links()
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "@id": url + "#page", "name": f"Links — {ARTIST}", "url": url,
@@ -2044,7 +2050,7 @@ def build_links(releases, site, today, v, has_about, tagline):
     {f'<p class="links-tag">{e(tagline)}</p>' if tagline else ""}
     <div class="lk-latest" data-date="{latest["release_date"]}">
       <a class="lk-card" href="{root}release/{latest["slug"]}/">{picture(root, latest, "96px", alt="")}
-        <span class="lk-txt"><span class="k"><span class="js-released"{hid_rel}>Latest release</span><span class="js-upcoming"{hid_up}>Out {short_date(latest["release_date"])}</span></span>
+        <span class="lk-txt"><span class="k"><span class="js-released"{hid_rel}>Latest release</span>{latest_out_label}</span>
         <span class="t">{e(latest["title"])}</span><span class="s">{"Album" if latest["type"] == "album" else "Single"}{(" · " + e(latest["genre"])) if latest.get("genre") else ""}</span></span></a>
       {pm}
       <ol class="tracks lk-tracks" hidden>{"".join(f'<li>{pv_button(root, latest, t)}<span class="n">{t["n"]}</span><span class="pv-bar" aria-hidden="true"><span></span></span><span class="tt">{e(t["title"])}</span></li>' for t in latest["tracks"] if t.get("preview"))}</ol>
@@ -2537,7 +2543,7 @@ def build_song(sp, songs, site, today, v, has_about):
     elif r.get("listen_url"):
         listen = (f'<a class="btn" href="{e(r["listen_url"])}" target="_blank" rel="noopener" data-gc="{presave_event(r, up)}">'
                   f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
-                  f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a>')
+                  f'<span class="js-released"{hid_rel}>Listen</span>{upcoming_span(up, 'Pre-save / listen')}{NT}</a>')
     else:
         listen = soon_label(r, up, hid_up)
     ytl = "".join(f'<a class="btn-alt" href="{e(u)}" target="_blank" rel="noopener" data-gc="event/store/{k}/{r["slug"]}">{lab}{NT}</a>'
@@ -2564,7 +2570,7 @@ def build_song(sp, songs, site, today, v, has_about):
     track_of = "" if single else f" · track {t['n']} of {n}"
     credits = (f'<div><dt>Artist</dt><dd>{ARTIST}</dd></div>'
                f'<div><dt>{"Single" if single else "Album"}</dt><dd><a href="{root}release/{r["slug"]}/">{e(r["title"])}</a>{track_of}</dd></div>'
-               f'<div><dt><span class="js-released"{hid_rel}>Released</span><span class="js-upcoming"{hid_up}>Release date</span></dt><dd><time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></dd></div>'
+               f'<div><dt><span class="js-released"{hid_rel}>Released</span>{upcoming_span(up, 'Release date')}</dt><dd><time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></dd></div>'
                + (f'<div><dt>Genre</dt><dd>{genre_link(root, r["genre"])}</dd></div>' if r.get("genre") else "")
                + (f'<div><dt>Label</dt><dd>{e(r["label"])}</dd></div>' if r.get("label") else "")
                + (f'<div><dt>ISRC</dt><dd><code>{e(t["isrc"])}</code></dd></div>' if pub_isrc(t.get("isrc")) else "")
@@ -2589,7 +2595,7 @@ def build_song(sp, songs, site, today, v, has_about):
       <p class="art-copy">Artwork &copy; {r["release_date"][:4]} {LABEL_NAME}. All rights reserved.</p></div>
     <div class="release-body">
       <a class="back" href="{root}release/{r["slug"]}/"><span aria-hidden="true">←</span> {e(r["title"])}</a>
-      <p class="eyebrow">Song · {eyebrow}<span class="js-upcoming"{hid_up}> · Upcoming</span></p>
+      <p class="eyebrow">Song · {eyebrow}{upcoming_span(up, ' · Upcoming')}</p>
       <h1 style="--fit:{word_fit(t["title"]) or 1}">{e(t["title"])}</h1>
       <p class="by">{ARTIST}</p>
       {story_html}
@@ -2708,12 +2714,12 @@ def build_release_press(r, site, today, v, has_about, press_contact, notes):
         listen = ('<ul class="pk-stores">' + "".join(f'<li><a class="store" href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}{NT}</a></li>' for x in stores) + "</ul>")
     elif r.get("listen_url"):
         listen = (f'<p><a class="btn" href="{e(r["listen_url"])}" target="_blank" rel="noopener" data-gc="{presave_event(r, up)}">'
-                  f'<span class="js-released"{hid_rel}>Listen</span><span class="js-upcoming"{hid_up}>Pre-save / listen</span>{NT}</a></p>')
+                  f'<span class="js-released"{hid_rel}>Listen</span>{upcoming_span(up, 'Pre-save / listen')}{NT}</a></p>')
     else:
         listen = soon_label(r, up, hid_up, "p")
     cover = (f'<a class="btn-alt" href="{root}{r["cover"]["jpg"]}" download="{r["slug"]}-cover-800.jpg" data-gc="event/press/cover/{r["slug"]}">'
              f'Download cover art (JPG, 800 × 800)</a>') if r.get("cover") else ""
-    facts = (f'<div><dt><span class="js-released"{hid_rel}>Released</span><span class="js-upcoming"{hid_up}>Release date</span></dt><dd><time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></dd></div>'
+    facts = (f'<div><dt><span class="js-released"{hid_rel}>Released</span>{upcoming_span(up, 'Release date')}</dt><dd><time datetime="{r["release_date"]}">{e(r["release_date_display"])}</time></dd></div>'
              f'<div><dt>Type</dt><dd>{kind}{f" · {len(r["tracks"])} tracks" if r["type"] == "album" else ""}</dd></div>'
              + (f'<div><dt>Genre</dt><dd>{genre_link(root, r["genre"])}</dd></div>' if r.get("genre") else "")
              + (f'<div><dt>Label</dt><dd>{e(r["label"])}</dd></div>' if r.get("label") else "")
@@ -2724,7 +2730,7 @@ def build_release_press(r, site, today, v, has_about, press_contact, notes):
 <main id="main">
   <section class="section press" aria-labelledby="rp-title">
     <a class="back" href="{root}press/"><span aria-hidden="true">←</span> Press kit</a>
-    <p class="eyebrow">Press info · {kind}<span class="js-upcoming"{hid_up}> · Upcoming</span></p>
+    <p class="eyebrow">Press info · {kind}{upcoming_span(up, ' · Upcoming')}</p>
     <div class="rp-head">
       <div class="rp-cover">{picture(root, r, "(max-width: 600px) 60vw, 260px", eager=True, alt=f"Cover art for {r['title']} by {ARTIST}")}</div>
       <div class="rp-body">
